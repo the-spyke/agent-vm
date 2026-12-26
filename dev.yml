@@ -7,8 +7,8 @@ disk: "50GiB"
 
 plain: true
 
-#networkOpts:
-#  hostLoopback: false
+networkOpts:
+  hostLoopback: false
 
 user:
   name: dev
