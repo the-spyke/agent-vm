@@ -11,9 +11,10 @@ mkdir -p \
 
 install -d -m 700 "$HOME/.ssh"
 
-touch "$HOME/.ssh/github-auth.pub"
+touch "$HOME/.ssh/github-signing.pub"
 
 git config --global commit.gpgsign true
+git config --global core.editor "code --wait"
 git config --global gpg.format ssh
 git config --global gpg.ssh.program ssh-keygen
 git config --global init.defaultBranch main
