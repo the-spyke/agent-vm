@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+export PATH="$HOME/.local/bin:$PATH"
+
 mkdir -p \
   "$HOME/Projects" \
   "$HOME/.local/bin" \
@@ -20,3 +22,11 @@ git config --global user.signingkey "$HOME/.ssh/github-signing.pub"
 systemctl --user enable --now podman.socket
 
 echo 'export DOCKER_HOST="unix://${XDG_RUNTIME_DIR}/podman/podman.sock' >> ~/.bashrc
+activation='eval "$(mise activate bash)"'
+grep -qxF "$activation" ~/.bashrc 2>/dev/null || printf '%s\n' "$activation" >> ~/.bashrc
+
+mise activate bash
+mise install
+
+mise exec -- playwright-cli install-browser chrome --with-deps
+mise exec -- playwright-cli install --skills=agents --global

@@ -18,6 +18,13 @@ user:
   comment: Developer
 
 provision:
+  - mode: data
+    file: ./config/mise.toml
+    path: "{{.Home}}/.config/mise/config.toml"
+    owner: "{{.User}}"
+    permissions: 644
+    overwrite: false
+
   - mode: system
     file: ./provision-system.sh
 
