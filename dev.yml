@@ -1,0 +1,25 @@
+base:
+  - template:ubuntu-26.10
+
+cpus: 4
+memory: "8GiB"
+disk: "50GiB"
+
+plain: true
+
+#networkOpts:
+#  hostLoopback: false
+
+user:
+  name: dev
+  uid: 1000
+  home: /home/dev
+  shell: /bin/bash
+  comment: Developer
+
+provision:
+  - mode: system
+    file: ./provision-system.sh
+
+  - mode: user
+    file: ./provision-user.sh
