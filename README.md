@@ -3,9 +3,8 @@
 A reproducible, VM-based development environment for Linux and macOS
 using Lima.
 
-Designed to isolate development workloads and AI coding agents from
-the host operating system while providing a consistent toolchain
-across machines.
+Designed to isolate AI coding agents from the host operating system
+while providing a consistent toolchain across machines.
 
 ## Architecture
 
@@ -15,14 +14,16 @@ across machines.
 - VS Code Remote SSH
 - 1Password SSH agent forwarding for Git authentication and signing
 - No host filesystem mounts
+- [mise](https://mise.jdx.dev/) as the system/project toolchain manager.
 
 ## Repository structure
 
-| File                  | Description                            |
-| --------------------- | -------------------------------------- |
-| `dev.yml`             | Lima VM configuration                  |
-| `provision-system.sh` | System packages and configuration      |
-| `provision-user.sh`   | User environment and development tools |
+| File                  | Description                             |
+| --------------------- | --------------------------------------- |
+| `dev.yml`             | Lima `dev` VM configuration             |
+| `provision-system.sh` | System packages and configuration       |
+| `provision-user.sh`   | User environment and development tools  |
+| `config/`             | Additional config files for the vm user |
 
 ## Prerequisites
 
@@ -155,12 +156,6 @@ podman compose up -d
 podman compose down
 ```
 
-For Docker API compatibility, if needed:
-
-```sh
-export DOCKER_HOST="unix://${XDG_RUNTIME_DIR}/podman/podman.sock"
-```
-
 Development server ports can be forwarded to the host through
 the VS Code Ports panel or standard SSH port forwarding.
 
@@ -180,6 +175,11 @@ The VM is the primary isolation boundary.
 
 The VM is not a network-isolated environment. Additional network
 restrictions may be required for untrusted workloads.
+
+## Q&A
+
+1. Why mix `apt` and `mise` instead of using `NixOS` for the VM? You even install `lima` from `nix` on you Linux host.
+   > Because not every dev team agrees or even strong enough for `nix`.
 
 ## Troubleshooting
 
@@ -214,3 +214,7 @@ signal (receive) set=(term) peer=podman,
 - [VS Code Remote SSH](https://code.visualstudio.com/docs/remote/ssh)
 - [1Password SSH agent forwarding](https://www.1password.dev/ssh/agent/forwarding)
 - [Ubuntu bug #2154379](https://bugs.launchpad.net/bugs/2154379)
+
+## License
+
+[MIT](/LICENSE)
