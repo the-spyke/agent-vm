@@ -4,12 +4,10 @@ set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
 codename=$(. /etc/os-release; echo "$VERSION_CODENAME")
-sources_file=/etc/apt/sources.list.d/jdxcode-ubuntu-mise.sources
+sources_file="/etc/apt/sources.list.d/jdxcode-ubuntu-mise-$codename.sources"
 
 if [[ ! -f "$sources_file" ]]; then
     add-apt-repository -y --no-update ppa:jdxcode/mise
-
-    mv "${sources_file%.sources}-$codename.sources" "$sources_file"
 fi
 
 sed -i 's/^Suites:.*/Suites: resolute/' "$sources_file"
