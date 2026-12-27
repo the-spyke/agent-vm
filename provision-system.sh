@@ -21,6 +21,7 @@ apt install -y \
     ca-certificates \
     curl \
     fd-find \
+    ffmpeg \
     fuse-overlayfs \
     git \
     htop \
