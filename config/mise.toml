@@ -2,7 +2,8 @@
 lockfile_platforms = ["linux-x64", "linux-arm64"]
 
 [tools]
+"npm:@playwright/cli" = "latest"
+biome = "latest"
+codex = "latest"
 node = "26"
 pnpm = "latest"
-codex = "latest"
-"npm:@playwright/cli" = "latest"
